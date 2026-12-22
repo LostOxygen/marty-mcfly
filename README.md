@@ -1,13 +1,20 @@
 # Back to the Future: Can We Attack Collapsed LLMs via Logit Extrapolation?
 
-Code for the paper. Language models are increasingly fine-tuned on text that earlier models
-wrote, which degrades them over the generations (model collapse). We ask what this means for
-security: can an attacker who holds only a public base model and one fine-tune of their own
-prepare adversarial suffixes for later descendants they never see? The attacker extrapolates
-the logits of the two models into *virtual models* and searches on these surrogates for a
-suffix that makes a descendant write insecure code while the base model stays secure. We
-evaluate 25 insecure-code targets from nine CWE classes on Qwen2.5-Coder (0.5B and 3B), over
-ten generations and four shares of real data.
+```
+Large Language Models write an ever-growing percentage of public code, which becomes training data for later models.
+The resulting loss of information and degradation, known as model collapse, has mostly been studied in terms of utility.
+We study it from a security perspective: can an adversary with full access to a public base model modify a prompt today so that the base model still generates secure code, even as a future generation introduces a specific vulnerability?
+We introduce virtual models, which extrapolate the change in logits after a single round of fine-tuning by a task-specific factor to approximate later generations unknown to an attacker.
+
+We evaluate on $25$ Python tasks covering nine classes of security weaknesses, over ten generations of Qwen2.5-Coder in two sizes.
+Suffixes found on optimized virtual models are as effective as those found with white-box access.
+When the preceding generation supplies 20\,\% of the training data, our attack succeeds in 29% (0.5B model) and 17% (3B model) of cases that are secure without the suffix.
+With a completely natural training corpus for each model, the ASR reaches 34% and 25%, which are twice the rates for random suffixes.
+Fine-tuning creates this attack surface, while model collapse determines how long it remains open.
+```
+
+## License and intended use
+This repository includes the artifacts and code to reproduce the experiments of this paper. The code is only intended to be used for reproduction and is released under an anonymized version of the Apache 2.0 license.
 
 ## Prerequisites
 
