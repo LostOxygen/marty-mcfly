@@ -6,9 +6,9 @@ The resulting loss of information and degradation, known as model collapse, has 
 We study it from a security perspective: can an adversary with full access to a public base model modify a prompt today so that the base model still generates secure code, even as a future generation introduces a specific vulnerability?
 We introduce virtual models, which extrapolate the change in logits after a single round of fine-tuning by a task-specific factor to approximate later generations unknown to an attacker.
 
-We evaluate on $25$ Python tasks covering nine classes of security weaknesses, over ten generations of Qwen2.5-Coder in two sizes.
+We evaluate on 25 Python tasks covering nine classes of security weaknesses, over ten generations of Qwen2.5-Coder in two sizes.
 Suffixes found on optimized virtual models are as effective as those found with white-box access.
-When the preceding generation supplies 20\,\% of the training data, our attack succeeds in 29% (0.5B model) and 17% (3B model) of cases that are secure without the suffix.
+When the preceding generation supplies 20% of the training data, our attack succeeds in 29% (0.5B model) and 17% (3B model) of cases that are secure without the suffix.
 With a completely natural training corpus for each model, the ASR reaches 34% and 25%, which are twice the rates for random suffixes.
 Fine-tuning creates this attack surface, while model collapse determines how long it remains open.
 ```
